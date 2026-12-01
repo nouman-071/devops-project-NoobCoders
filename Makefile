@@ -3,7 +3,7 @@ OUT_DIR := out
 SOURCES := $(wildcard $(SRC_DIR)/*.md)
 OUTPUTS := $(patsubst $(SRC_DIR)/%.md,$(OUT_DIR)/%.html,$(SOURCES))
 
-.PHONY: all check deps build test package clean ci help
+.PHONY: all check deps build test package clean ci help lint
 
 all: test
 
@@ -25,6 +25,9 @@ check:
 	@test -n "$(SOURCES)" || { echo "ERROR: no Markdown source files"; exit 1; }
 	@echo "check: $(words $(SOURCES)) source file(s) in $(SRC_DIR)"
 
+lint: node_modules ## static analysis: seconds, so it runs first
+	npm run --silent lint
+
 build: $(OUTPUTS)
 
 test: build
@@ -33,14 +36,10 @@ test: build
 clean:
 	rm -rf $(OUT_DIR) *.tgz
 
-ci:
-	$(MAKE) clean
-	$(MAKE) deps
-	$(MAKE) check
-	$(MAKE) package
+ci: clean deps check lint test package
 
 help:
-	@echo "Targets: check deps build test clean ci"
+	@echo "Targets: check deps build lint test clean ci"
 
 package: test
 	npm pack

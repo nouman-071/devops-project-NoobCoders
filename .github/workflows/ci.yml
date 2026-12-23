@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
           cache: npm
       - run: npm ci
       - run: make lint
@@ -31,11 +31,18 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
           cache: npm
       - run: npm ci
       - name: Run tests and generate coverage
         run: make coverage
+      - name: Smoke test the service
+        run: |
+          PORT=8080 APP_ENV=ci node tools/server.js &
+          server=$!
+          curl --fail --silent --retry 5 --retry-connrefused --retry-delay 1 http://localhost:8080/health
+          echo
+          kill -TERM $server
       - uses: actions/upload-artifact@v4
         with:
           name: coverage
@@ -67,7 +74,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
           cache: npm
       - run: npm ci
       - name: Build and package
@@ -86,7 +93,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
           cache: npm
       - run: npm ci
       - run: npm audit --audit-level=high

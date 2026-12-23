@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "test": "node --test",
     "build": "node tools/build.js",
-    "coverage": "c8 --reporter=lcov --reporter=text npm test"
+    "coverage": "c8 --reporter=lcov --reporter=text npm test",
+    "start": "node tools/server.js"
   },
   "keywords": [],
   "author": "",

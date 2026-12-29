@@ -5,15 +5,18 @@ const { loadConfig } = require('../tools/config');
 
 test('defaults when nothing is set', () => {
   assert.deepStrictEqual(loadConfig({}),
-    { port: 3000, siteDir: 'out', appEnv: 'development', dbUrl: null });
+    { port: 3000, siteDir: 'out', appEnv: 'development', banner: '',
+      dbUrl: null });
 });
 
 test('the environment overrides the defaults', () => {
   const c = loadConfig({
     PORT: '8080', SITE_DIR: 'public', APP_ENV: 'qa', DB_URL: 'postgres://db/x',
+    BANNER: 'Hello',
   });
   assert.deepStrictEqual(c, {
-    port: 8080, siteDir: 'public', appEnv: 'qa', dbUrl: 'postgres://db/x',
+    port: 8080, siteDir: 'public', appEnv: 'qa', banner: 'Hello',
+    dbUrl: 'postgres://db/x',
   });
 });
 
